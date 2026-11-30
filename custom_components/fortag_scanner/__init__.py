@@ -34,7 +34,7 @@ _LOGGER = logging.getLogger(__name__)
 
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 PANEL_URL = "fortag-scanner"
-PANEL_VERSION = "1.2.0b2"
+PANEL_VERSION = "1.2.0b3"
 PANEL_COMPONENT_NAME = f"fortag-scanner-panel-v{PANEL_VERSION.replace('.', '-')}"
 PANEL_MODULE_URL = f"/fortag_scanner/static/fortag-panel-{PANEL_VERSION}.js"
 DISCOVERY_INSTANCE_TOPIC = "fortag/discovery/+/instances/+"
@@ -256,6 +256,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             or not isinstance(capabilities, list)
             or not all(isinstance(capability, str) for capability in capabilities)
             or "home_assistant_registry" not in capabilities
+            or "udp_state_scan" not in capabilities
         ):
             await _publish_approval(
                 hass, scanner_uuid, instance_id, False, "incompatible_api"
@@ -264,7 +265,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 hass,
                 scanner_uuid,
                 payload.get("scanner_name", scanner_uuid),
-                "this integration requires MQTT API v3 schema version 1 and Home Assistant registry correlation",
+                "this integration requires MQTT API v3 schema version 1, Home Assistant registry correlation, and UDP state scanning",
             )
             return
 
@@ -624,6 +625,7 @@ async def _publish_desired_config(
             "dhcp": options.get("automatic_dhcp_scan", False),
             "ipv6_ndp": options.get("automatic_ndp_scan", False),
         },
+        "udp_scanning": options.get("udp_scanning", False),
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     await mqtt.async_publish(

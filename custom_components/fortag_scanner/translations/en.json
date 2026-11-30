@@ -18,10 +18,11 @@
     "step": {
       "init": {
         "title": "Fortag scanner options",
-        "description": "Discovery options belong to the adopted scanner. mDNS sends bounded multicast DNS-SD queries. SSDP sends bounded discovery queries and reads in-range device descriptions. Stop the old scanner before forgetting it.",
+        "description": "Options belong to the adopted scanner. UDP scanning is disabled by default, checks a fixed bounded port policy without service probes, and may report open-or-filtered when silence is ambiguous. Stop the old scanner before forgetting it.",
         "data": {
           "mdns": "Enable mDNS/DNS-SD identity discovery",
           "ssdp": "Enable SSDP/UPnP identity discovery",
+          "udp_scanning": "Enable bounded UDP port-state scanning",
           "automatic_dhcp_scan": "Automatically scan devices newly observed through DHCP (not yet available)",
           "automatic_ndp_scan": "Automatically scan IPv4 devices correlated through IPv6 NDP (not yet available)",
           "forget_scanner": "Forget current scanner"

@@ -124,6 +124,7 @@ class FortagOptionsFlow(config_entries.OptionsFlow):
                 scanner_options[scanner_uuid] = {
                     "mdns": user_input.get("mdns", True),
                     "ssdp": user_input.get("ssdp", True),
+                    "udp_scanning": user_input.get("udp_scanning", False),
                     "automatic_dhcp_scan": user_input.get(
                         "automatic_dhcp_scan", False
                     ),
@@ -149,6 +150,9 @@ class FortagOptionsFlow(config_entries.OptionsFlow):
                 {
                     vol.Required("mdns", default=current.get("mdns", True)): bool,
                     vol.Required("ssdp", default=current.get("ssdp", True)): bool,
+                    vol.Required(
+                        "udp_scanning", default=current.get("udp_scanning", False)
+                    ): bool,
                     vol.Required(
                         "automatic_dhcp_scan",
                         default=current.get("automatic_dhcp_scan", False),

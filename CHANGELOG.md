@@ -3,6 +3,16 @@
 All notable changes to the Fortag Home Assistant integration will be documented
 in this file.
 
+## 1.2.0b3
+
+- Add a disabled-by-default, per-scanner option for bounded UDP state scanning
+  with visible UDP scan progress.
+- Display UDP ports as `open`, `closed`, `filtered`, or `open or filtered`
+  without implying that silence confirms an open service.
+- Show conventional service-name guesses supplied by the backend, including
+  confidence and ambiguity labels, while keeping observed service data distinct.
+- Require scanner `1.2.0-rc.4` and its MQTT API v3 UDP-state capability.
+
 ## 1.2.0b2
 
 - Publish bounded Home Assistant device-registry names, manufacturers, models,

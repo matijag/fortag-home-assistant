@@ -284,7 +284,7 @@ E.elementStyles = [], E.shadowRootOptions = { mode: "open" }, E[M("elementProper
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const R = globalThis, gt = (o) => o, B = R.trustedTypes, _t = B ? B.createPolicy("lit-html", { createHTML: (o) => o }) : void 0, Ct = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, Pt = "?" + y, Vt = `<${Pt}>`, k = document, U = () => k.createComment(""), H = (o) => o === null || typeof o != "object" && typeof o != "function", et = Array.isArray, Kt = (o) => et(o) || typeof (o == null ? void 0 : o[Symbol.iterator]) == "function", Q = `[ 	
+const R = globalThis, gt = (o) => o, B = R.trustedTypes, _t = B ? B.createPolicy("lit-html", { createHTML: (o) => o }) : void 0, Ct = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, Pt = "?" + y, Vt = `<${Pt}>`, k = document, T = () => k.createComment(""), H = (o) => o === null || typeof o != "object" && typeof o != "function", et = Array.isArray, Kt = (o) => et(o) || typeof (o == null ? void 0 : o[Symbol.iterator]) == "function", Q = `[ 	
 \f\r]`, O = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, mt = /-->/g, ft = />/g, w = RegExp(`>|${Q}(?:([^\\s"'>=/]+)(${Q}*=${Q}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), $t = /'/g, bt = /"/g, Nt = /^(?:script|style|textarea|title)$/i, Qt = (o) => (t, ...e) => ({ _$litType$: o, strings: t, values: e }), u = Qt(1), C = Symbol.for("lit-noChange"), m = Symbol.for("lit-nothing"), vt = /* @__PURE__ */ new WeakMap(), x = k.createTreeWalker(k, 129);
 function Ot(o, t) {
@@ -323,8 +323,8 @@ class L {
           const p = r.textContent.split(y), b = p.length - 1;
           if (b > 0) {
             r.textContent = B ? B.emptyScript : "";
-            for (let v = 0; v < b; v++) r.append(p[v], U()), x.nextNode(), c.push({ type: 2, index: ++i });
-            r.append(p[b], U());
+            for (let v = 0; v < b; v++) r.append(p[v], T()), x.nextNode(), c.push({ type: 2, index: ++i });
+            r.append(p[b], T());
           }
         }
       } else if (r.nodeType === 8) if (r.data === Pt) c.push({ type: 2, index: i });
@@ -423,7 +423,7 @@ class D {
     et(this._$AH) || (this._$AH = [], this._$AR());
     const e = this._$AH;
     let s, r = 0;
-    for (const i of t) r === e.length ? e.push(s = new D(this.O(U()), this.O(U()), this, this.options)) : s = e[r], s._$AI(i), r++;
+    for (const i of t) r === e.length ? e.push(s = new D(this.O(T()), this.O(T()), this, this.options)) : s = e[r], s._$AI(i), r++;
     r < e.length && (this._$AR(s && s._$AB.nextSibling, r), e.length = r);
   }
   _$AR(t = this._$AA.nextSibling, e) {
@@ -511,7 +511,7 @@ const ee = (o, t, e) => {
   let r = s._$litPart$;
   if (r === void 0) {
     const i = (e == null ? void 0 : e.renderBefore) ?? null;
-    s._$litPart$ = r = new D(t.insertBefore(U(), i), i, void 0, e ?? {});
+    s._$litPart$ = r = new D(t.insertBefore(T(), i), i, void 0, e ?? {});
   }
   return r._$AI(o), r;
 };
@@ -521,7 +521,7 @@ const ee = (o, t, e) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const S = globalThis;
-class T extends E {
+class U extends E {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -547,9 +547,9 @@ class T extends E {
   }
 }
 var kt;
-T._$litElement$ = !0, T.finalized = !0, (kt = S.litElementHydrateSupport) == null || kt.call(S, { LitElement: T });
+U._$litElement$ = !0, U.finalized = !0, (kt = S.litElementHydrateSupport) == null || kt.call(S, { LitElement: U });
 const Y = S.litElementPolyfillSupport;
-Y == null || Y({ LitElement: T });
+Y == null || Y({ LitElement: U });
 (S.litElementVersions ?? (S.litElementVersions = [])).push("4.2.2");
 /**
  * @license
@@ -591,13 +591,13 @@ function W(o) {
 function $(o) {
   return W({ ...o, state: !0, attribute: !1 });
 }
-const Z = "1.2.0b2", yt = `fortag-scanner-panel-v${Z.replace(/[^a-z0-9]+/g, "-")}`;
+const Z = "1.2.0b3", yt = `fortag-scanner-panel-v${Z.replace(/[^a-z0-9]+/g, "-")}`;
 var ie = Object.defineProperty, f = (o, t, e, s) => {
   for (var r = void 0, i = o.length - 1, n; i >= 0; i--)
     (n = o[i]) && (r = n(t, e, r) || r);
   return r && ie(t, e, r), r;
 };
-const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.currentHostsOnly", St = 3, j = "1.2.0-rc.2", st = class st extends T {
+const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.currentHostsOnly", St = 3, j = "1.2.0-rc.4", st = class st extends U {
   constructor() {
     super(...arguments), this.narrow = !1, this._scanData = null, this._progress = { status: "idle", target: "" }, this._scanner = null, this._reportedConfig = null, this._scanning = !1, this._expandedMAC = null, this._editingRange = !1, this._rangeDraft = "", this._sortBy = "ip", this._sortDirection = "asc", this._currentHostsOnly = !0, this._highlightMAC = null, this._highlightPort = null, this._highlightProtocol = null, this._deepLink = null, this._deepLinkApplied = !1, this._deepLinkSearch = null, this._handleLocationChanged = () => {
       this._refreshDeepLink(!0);
@@ -677,7 +677,7 @@ const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.current
     try {
       this._refreshDeepLink();
       const t = await this.hass.callWS({ type: "fortag_scanner/get_state" });
-      t && (this._scanData = t.state, this._progress = t.progress, this._scanner = t.scanner, this._reportedConfig = t.reported_config, this._scanning = ["queued", "scanning_hosts", "scanning_ports"].includes(this._progress.status), this._applyDeepLink());
+      t && (this._scanData = t.state, this._progress = t.progress, this._scanner = t.scanner, this._reportedConfig = t.reported_config, this._scanning = ["queued", "scanning_hosts", "scanning_ports", "scanning_udp"].includes(this._progress.status), this._applyDeepLink());
     } catch (t) {
       console.error("Failed to fetch scan data", t);
     }
@@ -842,7 +842,7 @@ const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.current
   }
   render() {
     var v;
-    const t = this._scanData, e = this._progress, s = (t == null ? void 0 : t.hosts) || [], r = this._currentHostsOnly ? s.filter((l) => l.is_current !== !1) : s, i = this._sortHosts(r), n = this._compatibilityWarnings(t), a = ((v = this._scanner) == null ? void 0 : v.scanner_name) || (t == null ? void 0 : t.scanner_name) || "Fortag scanner", c = e.status === "queued" ? "Scan queued..." : e.status === "scanning_hosts" ? `Discovering active hosts in ${e.target}...` : e.status === "scanning_ports" ? `Scanning TCP ports for ${e.target}...` : e.message || "", h = e.status === "idle" && e.outcome === "failed", g = e.status === "idle" && e.outcome === "partial", p = this._scanning ? "scanning" : this._scanner && (t == null ? void 0 : t.scanner_status) !== "offline" ? "online" : "offline", b = {
+    const t = this._scanData, e = this._progress, s = (t == null ? void 0 : t.hosts) || [], r = this._currentHostsOnly ? s.filter((l) => l.is_current !== !1) : s, i = this._sortHosts(r), n = this._compatibilityWarnings(t), a = ((v = this._scanner) == null ? void 0 : v.scanner_name) || (t == null ? void 0 : t.scanner_name) || "Fortag scanner", c = e.status === "queued" ? "Scan queued..." : e.status === "scanning_hosts" ? `Discovering active hosts in ${e.target}...` : e.status === "scanning_ports" ? `Scanning TCP ports for ${e.target}...` : e.status === "scanning_udp" ? "Classifying bounded UDP port states..." : e.message || "", h = e.status === "idle" && e.outcome === "failed", g = e.status === "idle" && e.outcome === "partial", p = this._scanning ? "scanning" : this._scanner && (t == null ? void 0 : t.scanner_status) !== "offline" ? "online" : "offline", b = {
       ...this._scanner || {},
       scanner_version: t == null ? void 0 : t.scanner_version,
       api_version: t == null ? void 0 : t.api_version,
@@ -952,7 +952,7 @@ const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.current
             <th>MAC Address</th>
             <th>Name / Hostname</th>
             <th>OS Guess</th>
-            <th>Open TCP Ports</th>
+            <th>Port States</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -961,7 +961,7 @@ const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.current
       var ot, at, ct, lt;
       const rt = Mt % 2 === 0 ? "host-tone-even" : "host-tone-odd", Rt = String(l.mac || "").toUpperCase() === this._highlightMAC, it = (ot = l.ports) == null ? void 0 : ot.some(
         (d) => d.state === "open" && typeof d.scripts == "string" && d.scripts.trim().length > 0
-      ), nt = Array.isArray(l.identity_observations) && l.identity_observations.length > 0, I = it || nt, V = (e == null ? void 0 : e.status) === "scanning_ports" && (((at = e == null ? void 0 : e.active_job) == null ? void 0 : at.mac) === l.mac || (e == null ? void 0 : e.target) === l.ip), N = Array.isArray(e == null ? void 0 : e.queue) ? e.queue.findIndex((d) => d.mac === l.mac || d.ip === l.ip) : -1;
+      ), nt = Array.isArray(l.identity_observations) && l.identity_observations.length > 0, I = it || nt, V = ["scanning_ports", "scanning_udp"].includes(e == null ? void 0 : e.status) && (((at = e == null ? void 0 : e.active_job) == null ? void 0 : at.mac) === l.mac || (e == null ? void 0 : e.target) === l.ip), N = Array.isArray(e == null ? void 0 : e.queue) ? e.queue.findIndex((d) => d.mac === l.mac || d.ip === l.ip) : -1;
       return u`
             <tr
               data-host-mac="${l.mac}"
@@ -990,12 +990,12 @@ const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.current
               </td>
               <td>${l.os || "Unknown"}</td>
               <td>
-                ${(ct = l.ports) == null ? void 0 : ct.filter((d) => d.state === "open").map((d) => u`
+                ${(ct = l.ports) == null ? void 0 : ct.filter((d) => d.state === "open" || d.protocol === "udp").map((d) => u`
                   <div
                     class="${String(l.mac || "").toUpperCase() === this._highlightMAC && d.port === this._highlightPort && (!this._highlightProtocol || String(d.protocol || "").toLowerCase() === this._highlightProtocol) ? "deep-link-port" : ""}"
                     style="display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
                     ${!d.is_acknowledged && d.is_new ? u`<span style="color: var(--error-color); font-weight: bold;">[NEW]</span>` : ""}
-                    ${d.port}/${d.protocol}${d.service ? ` (${d.service})` : ""}
+                    ${d.port}/${d.protocol}${d.service ? d.service_source === "etc_services" ? ` (likely ${d.service}; ${d.service_confidence} confidence${d.service_ambiguous ? ", ambiguous assignment" : ""})` : ` (${d.service})` : ""}${d.protocol === "udp" ? ` — ${String(d.state).replaceAll("_", " ")}` : ""}
                     ${!d.is_acknowledged && d.is_new ? u`
                         <button class="ack-btn" @click="${() => this._acknowledge(l.mac, d.port, d.protocol)}">ACK</button>
                     ` : ""}
@@ -1039,7 +1039,7 @@ const At = "fortag.sortField", wt = "fortag.sortDirection", xt = "fortag.current
                               · last seen ${d.last_seen}
                             </small>
                             ${d.evidence && Object.keys(d.evidence).length ? u`
-                              <br><small>Evidence: ${Object.entries(d.evidence).map(([Tt, Ut]) => `${Tt}=${String(Ut)}`).join(", ")}</small>
+                              <br><small>Evidence: ${Object.entries(d.evidence).map(([Ut, Tt]) => `${Ut}=${String(Tt)}`).join(", ")}</small>
                             ` : ""}
                           </div>
                         `)}
