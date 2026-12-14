@@ -34,7 +34,7 @@ _LOGGER = logging.getLogger(__name__)
 
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 PANEL_URL = "fortag-scanner"
-PANEL_VERSION = "1.2.0b3"
+PANEL_VERSION = "1.2.0b4"
 PANEL_COMPONENT_NAME = f"fortag-scanner-panel-v{PANEL_VERSION.replace('.', '-')}"
 PANEL_MODULE_URL = f"/fortag_scanner/static/fortag-panel-{PANEL_VERSION}.js"
 DISCOVERY_INSTANCE_TOPIC = "fortag/discovery/+/instances/+"
@@ -199,6 +199,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         websocket_api.async_register_command(hass, websocket_set_range)
         websocket_api.async_register_command(hass, websocket_scan_now)
         websocket_api.async_register_command(hass, websocket_scan_target)
+        websocket_api.async_register_command(hass, websocket_scan_tcp_content)
         data["globals_registered"] = True
 
     if DOMAIN in config:
@@ -626,6 +627,7 @@ async def _publish_desired_config(
             "ipv6_ndp": options.get("automatic_ndp_scan", False),
         },
         "udp_scanning": options.get("udp_scanning", False),
+        "automatic_tcp_content": options.get("automatic_tcp_content", False),
         "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     await mqtt.async_publish(
@@ -826,6 +828,20 @@ async def websocket_scan_now(hass, connection, msg):
 async def websocket_scan_target(hass, connection, msg):
     result, error = await _publish_command_result(
         hass, "scan_target", {"mac": msg["mac"], "ip": msg["ip"]}
+    )
+    if result is None:
+        connection.send_error(msg["id"], "command_failed", error)
+        return
+    connection.send_result(msg["id"], result.get("details", {}))
+
+
+@websocket_api.websocket_command(
+    {"type": "fortag_scanner/scan_tcp_content", "mac": str, "ip": str, "port": int}
+)
+@websocket_api.async_response
+async def websocket_scan_tcp_content(hass, connection, msg):
+    result, error = await _publish_command_result(
+        hass, "scan_tcp_content", {"mac": msg["mac"], "ip": msg["ip"], "port": msg["port"]}
     )
     if result is None:
         connection.send_error(msg["id"], "command_failed", error)

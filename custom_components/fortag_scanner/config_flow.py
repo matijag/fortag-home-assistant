@@ -125,6 +125,9 @@ class FortagOptionsFlow(config_entries.OptionsFlow):
                     "mdns": user_input.get("mdns", True),
                     "ssdp": user_input.get("ssdp", True),
                     "udp_scanning": user_input.get("udp_scanning", False),
+                    "automatic_tcp_content": user_input.get(
+                        "automatic_tcp_content", False
+                    ),
                     "automatic_dhcp_scan": user_input.get(
                         "automatic_dhcp_scan", False
                     ),
@@ -152,6 +155,10 @@ class FortagOptionsFlow(config_entries.OptionsFlow):
                     vol.Required("ssdp", default=current.get("ssdp", True)): bool,
                     vol.Required(
                         "udp_scanning", default=current.get("udp_scanning", False)
+                    ): bool,
+                    vol.Required(
+                        "automatic_tcp_content",
+                        default=current.get("automatic_tcp_content", False),
                     ): bool,
                     vol.Required(
                         "automatic_dhcp_scan",

@@ -3,6 +3,16 @@
 All notable changes to the Fortag Home Assistant integration will be documented
 in this file.
 
+## 1.2.0b4
+
+- Add an explicit Inspect action for bounded HTTP content on open TCP/80 and
+  HTTPS content on open TCP/443.
+- Add a disabled-by-default per-scanner option for automatic HTTP/HTTPS content
+  collection after routine scans.
+- Display queued and active TCP-content jobs and retain sanitized collected
+  details across later port scans.
+- Require scanner `1.2.0-rc.6` and its MQTT API v3 TCP-content capability.
+
 ## 1.2.0b3
 
 - Add a disabled-by-default, per-scanner option for bounded UDP state scanning

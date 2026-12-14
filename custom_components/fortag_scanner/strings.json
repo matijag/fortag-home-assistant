@@ -23,6 +23,7 @@
           "mdns": "Enable mDNS/DNS-SD identity discovery",
           "ssdp": "Enable SSDP/UPnP identity discovery",
           "udp_scanning": "Enable bounded UDP port-state scanning",
+          "automatic_tcp_content": "Automatically collect bounded HTTP/HTTPS content from open ports 80 and 443",
           "automatic_dhcp_scan": "Automatically scan devices newly observed through DHCP (not yet available)",
           "automatic_ndp_scan": "Automatically scan IPv4 devices correlated through IPv6 NDP (not yet available)",
           "forget_scanner": "Forget current scanner"
