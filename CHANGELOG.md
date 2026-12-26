@@ -3,6 +3,15 @@
 All notable changes to the Fortag Home Assistant integration will be documented
 in this file.
 
+## 1.2.0b5
+
+- Identify the TCP port and content handler directly on HTTP and TLS service
+  observations in host details.
+- Distinguish identical HTTP server headers collected from different endpoints,
+  such as HTTP on port 80 and HTTPS on port 443.
+- Use clearer labels for HTTP server headers and TLS certificate fields while
+  removing redundant endpoint fields from the evidence line.
+
 ## 1.2.0b4
 
 - Add an explicit Inspect action for bounded HTTP content on open TCP/80 and
