@@ -3,6 +3,14 @@
 All notable changes to the Fortag Home Assistant integration will be documented
 in this file.
 
+## 1.2.0b6
+
+- Highlight TLS warnings beside the affected port in host details.
+- Show certificate details saved by scanner `1.2.0-rc.11` when an HTTPS
+  inspection fails after the device presents its certificate.
+- Display the scanner's verification warnings for certificate validity,
+  IP address mismatches and untrusted issuers.
+
 ## 1.2.0b5
 
 - Identify the TCP port and content handler directly on HTTP and TLS service
