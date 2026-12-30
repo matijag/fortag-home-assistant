@@ -3,6 +3,13 @@
 All notable changes to the Fortag Home Assistant integration will be documented
 in this file.
 
+## 1.2.0b7
+
+- Group host observations and inspection results by TCP port in ascending order.
+- Show queued, active and missing inspections for each open HTTP or HTTPS port.
+- Highlight failed inspections and warnings for saved certificates reported by
+  scanner `1.2.0-rc.12`.
+
 ## 1.2.0b6
 
 - Highlight TLS warnings beside the affected port in host details.
